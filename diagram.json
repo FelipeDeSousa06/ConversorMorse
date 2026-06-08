@@ -1,0 +1,38 @@
+{
+    "version": 1,
+    "author": "Felipe de Sousa",
+    "editor": "wokwi",
+    "parts": [
+      { "type": "wokwi-arduino-uno", "id": "uno", "top": 0.6, "left": -0.6, "attrs": {} },
+      {
+        "type": "wokwi-led",
+        "id": "led1",
+        "top": -157.2,
+        "left": 99.8,
+        "attrs": { "color": "red" }
+      },
+      {
+        "type": "wokwi-resistor",
+        "id": "r1",
+        "top": -63.8,
+        "left": 27.95,
+        "rotate": 270,
+        "attrs": { "value": "1000" }
+      },
+      {
+        "type": "wokwi-buzzer",
+        "id": "bz1",
+        "top": -141.6,
+        "left": 174.6,
+        "attrs": { "volume": "0.1" }
+      }
+    ],
+    "connections": [
+      [ "led1:A", "uno:13", "green", [ "v0" ] ],
+      [ "r1:2", "led1:C", "green", [ "v-18.55", "h56.35" ] ],
+      [ "uno:GND.1", "r1:1", "black", [ "v-28.8", "h-56.45" ] ],
+      [ "uno:GND.2", "bz1:1", "black", [ "v19.1", "h128.7", "v-355.2", "h-134.4", "v86.4" ] ],
+      [ "bz1:2", "uno:8", "green", [ "h-0.4", "v19.2", "h-38.8" ] ]
+    ],
+    "dependencies": {}
+  }
